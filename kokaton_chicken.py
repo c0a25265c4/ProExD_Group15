@@ -84,8 +84,9 @@ def main():
     pg.display.set_caption("こうかとんチキン")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
     bg_img = pg.image.load("fig/pg_bg.png")
-    yakitori_img = pg.image.load("fig/yakitori.png")
-
+    yakitori_img = pg.transform.rotozoom(pg.image.load(f"fig/yakitori.png"), 0, 0.8)
+    pan_img = pg.transform.rotozoom(pg.image.load(f"fig/pan.png"), 0, 0.6)
+    
     bird = Bird(3, (100, 400))
     ami = Ami()
 
@@ -98,7 +99,6 @@ def main():
             if event.type == pg.QUIT:
                 return 0
 
-        # 毎フレーム背景を描画し直す
         screen.blit(bg_img, [0, 0])
 
         # 網とこうかとんの更新・描画
@@ -107,13 +107,14 @@ def main():
 
         # 衝突判定
         if bird.rect.colliderect(ami.rect):
-            # こうかとんを消すために背景と網だけを描画し直す
-            screen.blit(bg_img, [0, 0])
-            ami.update(screen)
+            #フライパンの画像を2秒表示
+            pan_rct = pan_img.get_rect(center=bird.rect.center)
+            screen.blit(pan_img, pan_rct)
+            pg.display.update()
+            time.sleep(2)
             
-            # 焼き鳥の画像を表示
-            yakitori_rct = yakitori_img.get_rect(center=bird.rect.center)
-            screen.blit(yakitori_img, yakitori_rct)
+            screen.blit(bg_img, [0, 0])
+            screen.blit(yakitori_img, pan_rct)# 焼き鳥の画像を表示
             
             # Game Overの文字を表示
             fonto = pg.font.Font(None, 80)
