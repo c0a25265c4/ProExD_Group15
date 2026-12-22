@@ -42,7 +42,7 @@ class Bird(pg.sprite.Sprite):
         self.speed = 0.0      # 現在の速度
         self.max_speed = 10.0 # 最大速度
         self.accel = 0.3      # 1ティック当たりの加速度
-        self.decel = 0.2      # 1ティック当たりの原則度
+        self.decel = 0.1      # 1ティック当たりの原則度
 
     def update(self, key_lst: list[bool], screen: pg.Surface):
         """
@@ -56,7 +56,6 @@ class Bird(pg.sprite.Sprite):
         else:
             # スペースキーを離している間は少しずつ減速
             self.speed = max(self.speed - self.decel, 0.0)
-
         # 右方向に移動
         self.rect.move_ip(self.speed, 0)
         if check_bound(self.rect) != (True, True):
@@ -84,6 +83,7 @@ def main():
     pg.display.set_caption("こうかとんチキン")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
     bg_img = pg.image.load("fig/pg_bg.png")
+    bg_img2=pg.transform.flip(bg_img, True, False)
     yakitori_img = pg.transform.rotozoom(pg.image.load(f"fig/yakitori.png"), 0, 0.8)
     pan_img = pg.transform.rotozoom(pg.image.load(f"fig/pan.png"), 0, 0.6)
     
@@ -98,8 +98,6 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT:
                 return 0
-
-        screen.blit(bg_img, [0, 0])
 
         # 網とこうかとんの更新・描画
         ami.update(screen)
